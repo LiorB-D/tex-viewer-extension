@@ -1,0 +1,35 @@
+{
+  "name": "tectonic-live-preview",
+  "displayName": "Tectonic Live Preview",
+  "description": "Live LaTeX PDF previews powered by Tectonic for VS Code and Cursor.",
+  "version": "0.1.0",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onLanguage:latex", "onLanguage:tex"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false }, "virtualWorkspaces": false },
+  "contributes": {
+    "commands": [
+      { "command": "tectonicPreview.open", "title": "Tectonic: Open Live Preview", "icon": "$(open-preview)" },
+      { "command": "tectonicPreview.build", "title": "Tectonic: Rebuild Preview" },
+      { "command": "tectonicPreview.log", "title": "Tectonic: Show Build Log" }
+    ],
+    "menus": { "editor/title": [{ "command": "tectonicPreview.open", "when": "resourceExtname == .tex", "group": "navigation" }] },
+    "keybindings": [{ "command": "tectonicPreview.open", "key": "ctrl+alt+v", "mac": "cmd+alt+v", "when": "editorTextFocus && resourceExtname == .tex" }],
+    "configuration": {
+      "title": "Tectonic Live Preview",
+      "properties": {
+        "tectonicPreview.executable": { "type": "string", "default": "tectonic", "description": "Path to the Tectonic executable." },
+        "tectonicPreview.debounceMs": { "type": "number", "default": 700, "minimum": 100, "description": "Delay after editing the main document before rebuilding." },
+        "tectonicPreview.rootFile": { "type": "string", "default": "", "description": "Main TeX file, relative to the workspace folder. Overrides % !TeX root directives." },
+        "tectonicPreview.timeoutSeconds": { "type": "number", "default": 120, "minimum": 5, "description": "Maximum time allowed for a compilation, including package downloads." }
+      }
+    }
+  },
+  "scripts": { "test": "node --test", "check": "node --check src/extension.js && node --check src/compiler.js && node --check media/viewer.mjs", "package": "vsce package --allow-missing-repository" },
+  "dependencies": { "pdfjs-dist": "4.10.38" },
+  "devDependencies": { "@vscode/vsce": "3.2.2" }
+}
